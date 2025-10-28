@@ -1,0 +1,11 @@
+<?php
+session_start();
+$id  = (int)($_POST['id'] ?? 0);
+$qty = max(1, (int)($_POST['qty'] ?? 1));
+
+if(!isset($_SESSION['cart'])) $_SESSION['cart'] = [];
+if(isset($_SESSION['cart'][$id])) $_SESSION['cart'][$id] += $qty;
+else $_SESSION['cart'][$id] = $qty;
+
+header('Location: cart.php');
+exit;
